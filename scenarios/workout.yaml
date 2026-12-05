@@ -1,0 +1,17 @@
+name: VELA workout navigation
+version: 1
+steps:
+  - wait-serial: VELA initialized
+  - set-control: {part-id: button, name: pressed, value: 1}
+  - delay: 200ms
+  - set-control: {part-id: button, name: pressed, value: 0}
+  - wait-serial: Workout menu
+  - set-control: {part-id: button, name: pressed, value: 1}
+  - delay: 1000ms
+  - set-control: {part-id: button, name: pressed, value: 0}
+  - wait-serial: 'Workout started: Walking'
+  - delay: 500ms
+  - set-control: {part-id: button, name: pressed, value: 1}
+  - delay: 1000ms
+  - set-control: {part-id: button, name: pressed, value: 0}
+  - wait-serial: 'Workout complete: Walking'
